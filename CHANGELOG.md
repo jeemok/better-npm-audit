@@ -1,3 +1,7 @@
+## Unreleased
+
+- Security: updated development dependencies to clear the Dependabot and `npm audit` advisories for `cross-spawn`, `glob` and `minimatch`. The published package and its dependencies are unchanged. `rimraf` is no longer a dev dependency, and `mocha` and `flat-cache` use `overrides`
+
 ## 4.2.2 (November 25, 2026)
 
 - The security report table now fits the terminal width: the Title and Paths columns shrink first, then the URL column wraps. Output is unchanged when stdout is not a terminal (#162, thanks @MarlonTuckerAareon for the report)
