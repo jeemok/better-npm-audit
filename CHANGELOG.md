@@ -1,3 +1,7 @@
+## Unreleased
+
+- Security: updated the `cross-spawn` development dependency to 7.1.2. The published package and its dependencies are unchanged
+
 ## 3.13.1 (November 4, 2026)
 
 - New `--skip-optional` flag (#94)
