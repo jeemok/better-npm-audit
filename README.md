@@ -2,6 +2,8 @@
 
 `npm audit` fails your build on every known vulnerability, including the ones you have already reviewed and can't fix yet. `better-npm-audit` wraps `npm audit` (and `pnpm audit`) so you can accept a vulnerability with a reason and an expiry date, and the build only fails on what is new.
 
+**Website:** [jeemok.github.io/better-npm-audit](https://jeemok.github.io/better-npm-audit/)
+
 [![npm version](https://img.shields.io/npm/v/better-npm-audit?style=flat-square)](https://www.npmjs.com/package/better-npm-audit) [![npm downloads](https://img.shields.io/npm/dm/better-npm-audit?style=flat-square)](https://www.npmjs.com/package/better-npm-audit) [![CI](https://img.shields.io/github/actions/workflow/status/jeemok/better-npm-audit/node.js.yml?branch=master&style=flat-square)](https://github.com/jeemok/better-npm-audit/actions/workflows/node.js.yml) ![node support](https://img.shields.io/badge/node-18%20%7C%2020%20%7C%2022%20%7C%2024-brightgreen?style=flat-square) ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)
 
 - Accept a vulnerability by ID, module name (with wildcards or a version range) or dependency tree, with notes and an expiry date
