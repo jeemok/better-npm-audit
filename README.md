@@ -66,7 +66,7 @@ You may add a file `.nsprc` to your project root directory to manage the excepti
     "active": false,
     "notes": "Ignored since we don't use xxx method"
   },
-  "CWE-471": "CWE ID is acceptable",
+  "CWE-471": "CWE ID (npm 6 only)",
   "GHSA-ww39-953v-wcq6": "GHSA ID is acceptable",
   "https://npmjs.com/advisories/1213": "Full or partial URL is acceptable too"
 }
@@ -79,8 +79,10 @@ The same exceptions in YAML:
   active: true
   notes: Ignored since we don't use xxx method
   expiry: '2025-12-31'
-CWE-471: CWE ID is acceptable
+CWE-471: CWE ID (npm 6 only)
 ```
+
+A key can be an advisory ID, GHSA ID or URL with any package manager. CVE IDs only match on npm 6 and pnpm, and CWE IDs only on npm 6; elsewhere they are listed as unused exceptions.
 
 ### Generating exceptions with JavaScript
 
@@ -224,7 +226,7 @@ If your project has a `pnpm-lock.yaml` and no `package-lock.json`, `better-npm-a
 
 | Flag                | Short | Description                                                                                           |
 | ------------------- | ----- | ----------------------------------------------------------------------------------------------------- |
-| `--exclude`         | `-x`  | Exceptions or the vulnerabilities ID(s) to exclude; the ID can be the numeric ID, CVE, CWE or GHSA ID |
+| `--exclude`         | `-x`  | Exceptions or the vulnerabilities ID(s) to exclude; the ID can be the numeric ID, GHSA ID or URL; on npm 6 and pnpm also a CVE ID, and on npm 6 also a CWE ID |
 | `--module-ignore`   | `-m`  | Names of modules to exclude; supports `*` wildcards, e.g. `@myscope/*`, and an installed version or range, e.g. `lodash@4.17.20` (see below)                                                                           |
 | `--ignore-dependencies-of` |  | Ignore vulnerabilities in modules that are only installed through these packages (see below); supports `*` wildcards |
 | `--level`           | `-l`  | The minimum audit level to validate; Same as the original `--audit-level` flag                        |
@@ -287,7 +289,7 @@ Version 3 gets security and critical fixes until **May 2027**, six months after 
 
 ## npm audit formats
 
-npm 7 (2020) changed the `npm audit` output, in both the table and `--json`, and dropped identifiers such as `cves`, `cwe` and `github_advisory_id`, leaving mostly the advisory URL. `better-npm-audit` reads both formats: v6 (`advisories`) and v7 and later (`vulnerabilities`), plus the v6-style output of `pnpm audit`. CI runs the tests and a real audit against the latest npm on every change, so a new npm release that changes the output shows up quickly.
+npm 7 (2020) changed the `npm audit` output, in both the table and `--json`, and dropped the `cves` and `github_advisory_id` fields, so on npm 7+ exceptions match the advisory ID or URL. `better-npm-audit` reads both formats: v6 (`advisories`) and v7 and later (`vulnerabilities`), plus the v6-style output of `pnpm audit`. CI runs the tests and a real audit against the latest npm on every change, so a new npm release that changes the output shows up quickly.
 
 | Docs                       | Link                                                                         |
 | -------------------------- | ---------------------------------------------------------------------------- |
