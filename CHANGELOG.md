@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Security: the lockfile now uses `semver` 7.8.6 (GHSA-rfgr-cjwv-66j6). The package's `^7.6.3` range already allows it, so the published package is unchanged
 - Added a website, published to GitHub Pages from `site/`: https://jeemok.github.io/better-npm-audit/
 - Security: updated development dependencies to clear the Dependabot and `npm audit` advisories for `cross-spawn`, `glob` and `minimatch`. The published package and its dependencies are unchanged. `rimraf` is no longer a dev dependency, and `mocha` and `flat-cache` use `overrides`
 
