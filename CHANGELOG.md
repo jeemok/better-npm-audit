@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Security: `semver` 7.8.6 or later is now required, so an install can't use a version affected by GHSA-rfgr-cjwv-66j6
 - Security: updated the `cross-spawn` development dependency to 7.1.2. The published package and its dependencies are unchanged
 
 ## 3.13.1 (November 4, 2026)
