@@ -1,8 +1,8 @@
 {
   "name": "better-npm-audit",
-  "version": "4.2.2",
+  "version": "4.2.3",
   "author": "Jee Mok <jee.ict@hotmail.com>",
-  "description": "Reshape into a better npm audit for the community and encourage more people to include security audit into their process.",
+  "description": "Silence reviewed npm audit and pnpm audit alerts with a note and an expiry date, so CI fails only on new or overdue vulnerabilities.",
   "license": "MIT",
   "homepage": "https://jeemok.github.io/better-npm-audit/",
   "main": "index.js",
