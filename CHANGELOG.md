@@ -1,8 +1,8 @@
-## Unreleased
+## 4.2.3 (December 19, 2026)
 
 - Security: `semver` 7.8.6 or later is now required, so an install can't use a version affected by GHSA-rfgr-cjwv-66j6
 - README: CVE IDs in exceptions only match on npm 6 and pnpm, and CWE IDs only on npm 6 (it said they always matched)
-- `package.json` now links to the website (`homepage`)
+- The npm package now links to the website and has a new description
 - Added a website, published to GitHub Pages from `site/`: https://jeemok.github.io/better-npm-audit/
 - Security: updated development dependencies to clear the Dependabot and `npm audit` advisories for `cross-spawn`, `glob` and `minimatch`. The published package and its dependencies are unchanged. `rimraf` is no longer a dev dependency, and `mocha` and `flat-cache` use `overrides`
 

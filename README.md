@@ -218,7 +218,7 @@ better-npm-audit audit --json -l high 2>/dev/null
 
 ### pnpm
 
-If your project has a `pnpm-lock.yaml` and no `package-lock.json`, `better-npm-audit` runs `pnpm audit` instead of `npm audit`, and everything else (exceptions, `--level`, `--json`, ...) works the same. `pnpm` must be installed. To choose explicitly, use `--package-manager pnpm` (or `npm`). `--production` becomes `--prod` and `--skip-optional` becomes `--no-optional`. This was tested with pnpm 10; Yarn is not supported.
+If your project has a `pnpm-lock.yaml` and no `package-lock.json`, `better-npm-audit` runs `pnpm audit` instead of `npm audit`, and everything else (exceptions, `--level`, `--json`, ...) works the same, except that CWE IDs in exceptions don't match. `pnpm` must be installed. To choose explicitly, use `--package-manager pnpm` (or `npm`). `--production` becomes `--prod` and `--skip-optional` becomes `--no-optional`. This was tested with pnpm 10; Yarn is not supported.
 
 <br />
 
