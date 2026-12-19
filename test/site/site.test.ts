@@ -87,4 +87,10 @@ describe('Marketing site', () => {
     expect(workflow).to.include('path: site');
     Object.entries(COPIED).forEach(([target, source]) => expect(workflow).to.include(`cp ${source} site/${target}`));
   });
+
+  // Google checks this file again later, so removing it loses the site's verification
+  it('should keep the Google Search Console verification file', () => {
+    const file = 'google36ccc1f429d26f63.html';
+    expect(read(`site/${file}`)).to.equal(`google-site-verification: ${file}`);
+  });
 });
