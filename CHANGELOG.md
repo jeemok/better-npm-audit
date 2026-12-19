@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Added a website, published to GitHub Pages from `site/`: https://jeemok.github.io/better-npm-audit/
 - Security: updated development dependencies to clear the Dependabot and `npm audit` advisories for `cross-spawn`, `glob` and `minimatch`. The published package and its dependencies are unchanged. `rimraf` is no longer a dev dependency, and `mocha` and `flat-cache` use `overrides`
 
 ## 4.2.2 (November 25, 2026)

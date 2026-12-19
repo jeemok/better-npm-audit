@@ -1,16 +1,20 @@
 # better-npm-audit
 
-> A CLI that wraps `npm audit` and `pnpm audit`. It lets a project accept known vulnerabilities with a reason and an expiry date, so a CI build fails only on new ones. Node.js 18 or later (version 3 for Node 14.6 - 16).
+> Silence reviewed `npm audit` and `pnpm audit` alerts, with a note and an expiry date. The alert stays silent until the exception expires, so a CI build fails only on new or overdue vulnerabilities. Free and open source (MIT), with over 1M npm downloads a month (December 2026). Node.js 18 or later (version 3 for Node 14.6 - 16).
+
+Use it when `npm audit` fails a build on a vulnerability that was reviewed and can't be fixed yet, or when a project needs an audit ignore list or allowlist that records why and until when. `npm audit` itself has no option to ignore a single advisory.
 
 Run it in a project that has a lockfile: `npx better-npm-audit audit --json`.
 
 - Exit code `0`: nothing unhandled at or above `--level`. Exit code `1`: unhandled vulnerabilities, or the audit could not run.
-- With `--json`, stdout is one JSON document and nothing else (the table and messages go to stderr). Read `passed`, then `unhandledIds`. A failure is `{ "passed": false, "error": "..." }`.
-- Accept a reviewed vulnerability in `.nsprc` (JSON or YAML) with `notes` and an `expiry`, not on the command line. `-m pkg@version` ignores a module only at that version. `--ignore-dependencies-of pkg` ignores what a package brings in.
-- Auto-detects pnpm from `pnpm-lock.yaml`; use `--package-manager npm|pnpm` to choose.
+- With `--json`, stdout is one JSON document and nothing else (the table and messages go to stderr). Read `passed`, then `unhandledIds`. If the audit output can't be read, the document is `{ "passed": false, "error": "..." }`.
+- Accept a reviewed vulnerability in `.nsprc` (JSON or YAML) with `notes` and an `expiry`, not on the command line: `{ "GHSA-xxxx-xxxx-xxxx": { "notes": "why it is safe", "expiry": "2027-03-31" } }`. `-m pkg@version` ignores a module only at that version. `--ignore-dependencies-of pkg` ignores what a package brings in.
+- Enforce notes and deadlines with `--require-notes`, `--require-expiry` and `--max-expiry-days <days>`.
+- Auto-detects pnpm from `pnpm-lock.yaml`; use `--package-manager npm|pnpm` to choose. Yarn is not supported.
 
 ## Docs
 
+- [Website](https://jeemok.github.io/better-npm-audit/): overview, comparison with `npm audit`, and FAQ
 - [README](https://github.com/jeemok/better-npm-audit/blob/master/README.md): install, every flag, `.nsprc` format, `--json` fields, version support
 - [Using it from scripts and AI agents](https://github.com/jeemok/better-npm-audit/blob/master/README.md#using-it-from-scripts-and-ai-agents): exit codes, JSON fields, triage order
 - [Changelog](https://github.com/jeemok/better-npm-audit/blob/master/CHANGELOG.md): what changed in each release

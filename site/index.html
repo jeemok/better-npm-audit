@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>better-npm-audit: ignore npm audit vulnerabilities with notes and expiry</title>
+  <meta name="description" content="Silence reviewed npm audit and pnpm audit alerts with a note and an expiry date. CI stays quiet until something new appears. Over 1M npm downloads a month.">
+  <meta name="author" content="jeemok">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://jeemok.github.io/better-npm-audit/">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Summary for AI agents (llms.txt)">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#0a0c12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="better-npm-audit">
+  <meta property="og:title" content="better-npm-audit: silence reviewed audit alerts, with a note">
+  <meta property="og:description" content="Accept a vulnerability with a reason and an expiry date. Your build fails only on what is new or overdue.">
+  <meta property="og:url" content="https://jeemok.github.io/better-npm-audit/">
+  <meta property="og:image" content="https://jeemok.github.io/better-npm-audit/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="better-npm-audit: silence reviewed audit alerts, with a note">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="better-npm-audit: silence reviewed audit alerts, with a note">
+  <meta name="twitter:description" content="Accept a vulnerability with a reason and an expiry date. Your build fails only on what is new or overdue.">
+  <meta name="twitter:image" content="https://jeemok.github.io/better-npm-audit/og.png">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.className = 'js';</script>
+  <script src="main.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://jeemok.github.io/better-npm-audit/#website",
+      "url": "https://jeemok.github.io/better-npm-audit/",
+      "name": "better-npm-audit",
+      "description": "Silence reviewed npm audit and pnpm audit alerts with a note and an expiry date."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jeemok.github.io/better-npm-audit/#software",
+      "name": "better-npm-audit",
+      "alternateName": "Better NPM Audit",
+      "url": "https://jeemok.github.io/better-npm-audit/",
+      "description": "A free, open-source command line tool that wraps npm audit and pnpm audit so a project can accept reviewed vulnerabilities with notes and an expiry date, and CI fails only on new or overdue ones.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "softwareRequirements": "Node.js 18 or later",
+      "downloadUrl": "https://www.npmjs.com/package/better-npm-audit",
+      "license": "https://opensource.org/license/mit",
+      "datePublished": "2018-12-12",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "jeemok", "url": "https://github.com/jeemok" },
+      "sameAs": [
+        "https://github.com/jeemok/better-npm-audit",
+        "https://www.npmjs.com/package/better-npm-audit"
+      ],
+      "featureList": [
+        "Silence a reviewed advisory by ID, GHSA ID or URL",
+        "Notes and expiry dates on every exception",
+        "Expired exceptions alert again",
+        "Policy checks that require notes and expiry dates",
+        "Ignore modules by name, wildcard or version range",
+        "JSON output and stable exit codes for CI and AI agents",
+        "Works with npm and pnpm"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jeemok.github.io/better-npm-audit/#faq-data",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is better-npm-audit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "better-npm-audit is a free, open-source command line tool that wraps npm audit and pnpm audit. It lets you silence a vulnerability you have reviewed, with a note and an expiry date, so your build fails only on new or overdue ones." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I ignore a vulnerability in npm audit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "npm audit has no option to ignore a single advisory. With better-npm-audit, add the advisory ID, GHSA ID or URL to a .nsprc file in your project root, with notes and an expiry date, then run npx better-npm-audit audit." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when an exception expires?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It stops applying. The vulnerability is reported again and, if it is at or above the audit level, the command exits 1. The exception report marks it as expired and still shows your note. An expiry date that cannot be read is never applied." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fail CI only on high and critical vulnerabilities?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Run better-npm-audit audit --level high. Lower severity findings are still listed but do not fail the build. Add --filter-table to hide them from the table." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I skip vulnerabilities in devDependencies?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The --production flag skips devDependencies. To keep auditing them and see which is which, add the Scope column with --include-columns Module,Severity,Scope." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with pnpm and Yarn?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It works with npm and pnpm. pnpm is detected from pnpm-lock.yaml when there is no npm lockfile, and was tested with pnpm 10. Yarn is not supported." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI coding agents use it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The --json flag prints one JSON document on stdout, and the exit code is 0 for a pass and 1 for a failure. The llms.txt file on this site summarises how to run it and triage the results." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Node.js versions are supported?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Version 4 needs Node.js 18 or later. On Node.js 14.6 to 16, use better-npm-audit@3, which gets security and critical fixes until May 2027." }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#main">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>better-npm-audit</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#compare">Compare</a>
+        <a href="#start">Quick start</a>
+        <a href="#agents">AI agents</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="https://github.com/jeemok/better-npm-audit">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="pill"><span class="dot" aria-hidden="true"></span>Over 1M downloads a month on npm</p>
+          <h1>Silence the audit alerts you’ve reviewed. <span class="grad">With a note.</span></h1>
+          <p class="lede"><code>npm audit</code> fails your build on every known vulnerability, even the ones you have checked and can’t fix yet. <strong>better-npm-audit</strong> lets you accept one with a reason and an expiry date. CI stays quiet until something new shows up, or the exception runs out.</p>
+          <div class="command">
+            <code><span aria-hidden="true">$ </span>npx better-npm-audit audit</code>
+            <button type="button" data-copy="npx better-npm-audit audit">Copy</button>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="#start">Get started</a>
+            <a class="btn" href="https://www.npmjs.com/package/better-npm-audit">View on npm</a>
+          </div>
+          <p class="meta">npm and pnpm · Node.js 18+ · MIT licensed</p>
+        </div>
+
+        <div class="terminal" id="how" aria-label="Example run">
+          <div class="term-bar">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="tabs" role="tablist" aria-label="Life of an alert">
+              <button type="button" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="true">1. Alert</button>
+              <button type="button" role="tab" id="tab-noted" aria-controls="panel-noted" aria-selected="false" tabindex="-1">2. Silent</button>
+              <button type="button" role="tab" id="tab-expired" aria-controls="panel-expired" aria-selected="false" tabindex="-1">3. Expired</button>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-new" aria-labelledby="tab-new">
+            <p class="caption">Six advisories nobody has reviewed. The build fails.</p>
+<pre tabindex="0"><span class="prompt">$</span> npx better-npm-audit audit -i ID,Module,Severity,Ex.
+
+<span class="dim">=== npm audit security report ===</span>
+
+<span class="dim">ID       Module    Severity  Ex.</span>
+1106913  lodash    <span class="bad">high</span>      n
+1108258  lodash    <span class="warn">moderate</span>  n
+1115806  lodash    <span class="bad">high</span>      n
+1244531  lodash    <span class="warn">moderate</span>  n
+1096465  minimist  <span class="warn">moderate</span>  n
+1097678  minimist  <span class="crit">critical</span>  n
+
+6 vulnerabilities found.
+<span class="bad">exit 1</span></pre>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-noted" aria-labelledby="tab-noted">
+            <p class="caption">Each one is noted in <code>.nsprc</code> with a deadline. Quiet.</p>
+<pre tabindex="0"><span class="dim">// .nsprc</span>
+{
+  <span class="key">"GHSA-35jh-r3h4-6jhm"</span>: {
+    <span class="key">"notes"</span>: <span class="str">"Templates are never built from user input"</span>,
+    <span class="key">"expiry"</span>: <span class="str">"2027-03-31"</span>
+  },
+  <span class="dim">// …one entry for each advisory you reviewed</span>
+}
+
+<span class="prompt">$</span> npx better-npm-audit audit
+<span class="good">🤝  All good!</span>
+<span class="good">exit 0</span></pre>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-expired" aria-labelledby="tab-expired">
+            <p class="caption">A deadline passes. That alert comes back, with its note.</p>
+<pre tabindex="0"><span class="prompt">$</span> npx better-npm-audit audit -i ID,Module,Severity,Ex.
+
+<span class="dim">=== list of exceptions ===</span>
+GHSA-35jh-r3h4-6jhm  <span class="good">active</span>   Templates are never …
+GHSA-vh95-rmgr-6w4m  <span class="bad">expired</span>  Waiting for the upstream upgrade
+
+<span class="dim">ID       Module    Severity  Ex.</span>
+1096465  minimist  <span class="warn">moderate</span>  <span class="bad">n</span>
+
+1 vulnerabilities found. Node security advisories: 1096465
+<span class="bad">exit 1</span></pre>
+          </div>
+          <p class="term-note">Output from the real CLI, trimmed to fit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="wrap">
+        <h2 id="proof-title" class="sr-only">Usage</h2>
+        <dl class="stats">
+          <div><dt>downloads in the last 30 days</dt><dd data-downloads="last-month">1.2M</dd></div>
+          <div><dt>downloads in the past year</dt><dd data-downloads="last-year">9.4M</dd></div>
+          <div><dt>first published on npm</dt><dd>2018</dd></div>
+          <div><dt>open source and free</dt><dd>MIT</dd></div>
+        </dl>
+
+        <figure class="chart">
+          <figcaption>
+            <strong>Past a million downloads a month</strong>
+            <span>npm downloads of better-npm-audit, January to November 2026</span>
+          </figcaption>
+          <div class="plot">
+            <div class="gridline" style="--at: 80%"><span>1M</span></div>
+            <div class="gridline" style="--at: 40%"><span>500K</span></div>
+            <ol class="bars">
+              <li style="--h: 41.3%" tabindex="0" aria-label="January: 516,021 downloads" data-tip="Jan · 516,021"><i><b>516K</b></i><span>Jan</span></li>
+              <li style="--h: 40.9%" tabindex="0" aria-label="February: 510,838 downloads" data-tip="Feb · 510,838"><i></i><span>Feb</span></li>
+              <li style="--h: 45.8%" tabindex="0" aria-label="March: 572,191 downloads" data-tip="Mar · 572,191"><i></i><span>Mar</span></li>
+              <li style="--h: 43.2%" tabindex="0" aria-label="April: 539,599 downloads" data-tip="Apr · 539,599"><i></i><span>Apr</span></li>
+              <li style="--h: 44.6%" tabindex="0" aria-label="May: 557,850 downloads" data-tip="May · 557,850"><i></i><span>May</span></li>
+              <li style="--h: 52.6%" tabindex="0" aria-label="June: 657,411 downloads" data-tip="Jun · 657,411"><i></i><span>Jun</span></li>
+              <li style="--h: 61.3%" tabindex="0" aria-label="July: 766,035 downloads" data-tip="Jul · 766,035"><i></i><span>Jul</span></li>
+              <li style="--h: 90.4%" tabindex="0" aria-label="August: 1,130,566 downloads" data-tip="Aug · 1,130,566"><i><b>1.13M</b></i><span>Aug</span></li>
+              <li style="--h: 82.2%" tabindex="0" aria-label="September: 1,027,902 downloads" data-tip="Sep · 1,027,902"><i></i><span>Sep</span></li>
+              <li style="--h: 88.4%" tabindex="0" aria-label="October: 1,105,204 downloads" data-tip="Oct · 1,105,204"><i></i><span>Oct</span></li>
+              <li style="--h: 94%" tabindex="0" aria-label="November: 1,175,156 downloads" data-tip="Nov · 1,175,156"><i><b>1.18M</b></i><span>Nov</span></li>
+            </ol>
+          </div>
+          <p class="source">Source: <a href="https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30/better-npm-audit">npm downloads API</a>. Totals above: <span data-downloads-date>as of 17 December 2026</span>.</p>
+          <details class="table-view">
+            <summary>View as table</summary>
+            <table>
+              <thead><tr><th scope="col">Month, 2026</th><th scope="col">Downloads</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">January</th><td>516,021</td></tr>
+                <tr><th scope="row">February</th><td>510,838</td></tr>
+                <tr><th scope="row">March</th><td>572,191</td></tr>
+                <tr><th scope="row">April</th><td>539,599</td></tr>
+                <tr><th scope="row">May</th><td>557,850</td></tr>
+                <tr><th scope="row">June</th><td>657,411</td></tr>
+                <tr><th scope="row">July</th><td>766,035</td></tr>
+                <tr><th scope="row">August</th><td>1,130,566</td></tr>
+                <tr><th scope="row">September</th><td>1,027,902</td></tr>
+                <tr><th scope="row">October</th><td>1,105,204</td></tr>
+                <tr><th scope="row">November</th><td>1,175,156</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </figure>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="wrap">
+        <h2>What it adds to npm audit</h2>
+        <p class="sub">Same audit data, from the same registry. The difference is what you can do once you have read an alert.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">You want to</th><th scope="col">npm audit</th><th scope="col">better-npm-audit</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Silence one specific advisory</th><td class="no">No</td><td class="yes">By ID, GHSA ID or URL</td></tr>
+              <tr><th scope="row">Record why it is safe to ignore</th><td class="no">No</td><td class="yes"><code>notes</code></td></tr>
+              <tr><th scope="row">Be reminded later</th><td class="no">No</td><td class="yes"><code>expiry</code> date</td></tr>
+              <tr><th scope="row">Require a note and a deadline</th><td class="no">No</td><td class="yes"><code>--require-notes</code> <code>--require-expiry</code></td></tr>
+              <tr><th scope="row">Ignore one module version</th><td class="no">No</td><td class="yes"><code>-m lodash@4.17.20</code></td></tr>
+              <tr><th scope="row">Fail only above a severity</th><td><code>--audit-level</code></td><td><code>--level</code></td></tr>
+              <tr><th scope="row">Skip devDependencies</th><td><code>--omit=dev</code></td><td><code>--production</code></td></tr>
+              <tr><th scope="row">Get JSON</th><td><code>--json</code></td><td><code>--json</code>, marking what is excepted</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Checked against npm 12.2 in December 2026.</p>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Silent when it should be. Loud when it matters.</h2>
+        <p class="sub">An ignore list only helps if you can trust it a year from now.</p>
+        <div class="cards">
+          <article>
+            <h3>Notes on every exception</h3>
+            <p>Say why it is safe. The note sits in your repository, goes through code review and prints in the report. Write it as JSON, YAML or JavaScript.</p>
+          </article>
+          <article>
+            <h3>Expiry dates</h3>
+            <p>Silence an alert until a date, not forever. When it passes, the alert returns. A date that can’t be read is never applied.</p>
+          </article>
+          <article>
+            <h3>Team policy</h3>
+            <p>Fail the audit when an exception has no note, no expiry, or expires too far away, with <code>--max-expiry-days</code>.</p>
+          </article>
+          <article>
+            <h3>Precise ignores</h3>
+            <p>Ignore a module by name, wildcard or version range, or everything a build tool brings in with <code>--ignore-dependencies-of</code>.</p>
+          </article>
+          <article>
+            <h3>No forgotten entries</h3>
+            <p>Exceptions that no longer match anything are listed after each run, so you can delete them.</p>
+          </article>
+          <article>
+            <h3>Less noise</h3>
+            <p>Gate on severity with <code>--level</code>, trim the table with <code>--filter-table</code>, and tell production from dev with the Scope column.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="wrap">
+        <h2>Quick start</h2>
+        <p class="sub">Three steps, in a project with a lockfile.</p>
+        <ol class="steps">
+          <li>
+            <h3>Install</h3>
+            <div class="code">
+              <button type="button" data-copy="npm install --save-dev better-npm-audit">Copy</button>
+<pre tabindex="0">npm install --save-dev better-npm-audit</pre>
+            </div>
+          </li>
+          <li>
+            <h3>Add a script to <code>package.json</code></h3>
+            <div class="code">
+<pre tabindex="0">{
+  "scripts": {
+    "audit": "better-npm-audit audit"
+  }
+}</pre>
+            </div>
+          </li>
+          <li>
+            <h3>Note what you accept in <code>.nsprc</code></h3>
+            <div class="code">
+<pre tabindex="0">{
+  "GHSA-35jh-r3h4-6jhm": {
+    "notes": "Not reachable in our app",
+    "expiry": "2027-03-31"
+  }
+}</pre>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="ci-title">Run it in GitHub Actions</h3>
+        <div class="code">
+<pre tabindex="0">steps:
+  - uses: actions/checkout@v7
+  - uses: actions/setup-node@v7
+    with:
+      node-version: 24
+  - run: npm ci
+  - run: npx better-npm-audit audit --level high --require-notes --require-expiry</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="agents">
+      <div class="wrap agents">
+        <div>
+          <h2>Built for CI and AI agents</h2>
+          <p class="sub">An agent can run the audit, read the result and triage it without scraping a table.</p>
+          <ul class="ticks">
+            <li><strong>Exit <code>0</code></strong>: nothing unhandled at or above the level.</li>
+            <li><strong>Exit <code>1</code></strong>: unhandled vulnerabilities, or the audit could not run.</li>
+            <li><strong><code>--json</code></strong>: one document on stdout; the table and messages go to stderr.</li>
+            <li><strong><code>fix</code></strong>: says if <code>npm audit fix</code> can resolve it, or if it needs a breaking upgrade (npm 7+).</li>
+          </ul>
+          <p class="links"><a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="https://github.com/jeemok/better-npm-audit#using-it-from-scripts-and-ai-agents">Agent guide</a></p>
+        </div>
+        <div class="agent-code">
+          <div class="code">
+<pre tabindex="0">$ npx better-npm-audit audit --json
+{
+  "passed": false,
+  "auditLevel": "info",
+  "summary": { "total": 6, "unhandled": 1, … },
+  "unhandledIds": ["1096465"],
+  "vulnerabilities": [ … ]
+}</pre>
+          </div>
+          <div class="code prompt-box">
+            <button type="button" data-copy="Run `npx better-npm-audit audit --json` and read `passed` and `unhandledIds`. Fix what has &quot;fix&quot;: &quot;Yes&quot; with `npm audit fix`. Do not ignore anything else without asking me. If we accept one, add it to .nsprc with notes and an expiry date.">Copy</button>
+            <h3>Prompt for your coding agent</h3>
+            <p>Run <code>npx better-npm-audit audit --json</code> and read <code>passed</code> and <code>unhandledIds</code>. Fix what has <code>"fix": "Yes"</code> with <code>npm audit fix</code>. Do not ignore anything else without asking me. If we accept one, add it to <code>.nsprc</code> with notes and an expiry date.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        <details open>
+          <summary>What is better-npm-audit?</summary>
+          <p>better-npm-audit is a free, open-source command line tool that wraps <code>npm audit</code> and <code>pnpm audit</code>. It lets you silence a vulnerability you have reviewed, with a note and an expiry date, so your build fails only on new or overdue ones.</p>
+        </details>
+        <details>
+          <summary>How do I ignore a vulnerability in npm audit?</summary>
+          <p><code>npm audit</code> has no option to ignore a single advisory. With better-npm-audit, add the advisory ID, GHSA ID or URL to a <code>.nsprc</code> file in your project root, with notes and an expiry date, then run <code>npx better-npm-audit audit</code>.</p>
+        </details>
+        <details>
+          <summary>What happens when an exception expires?</summary>
+          <p>It stops applying. The vulnerability is reported again and, if it is at or above the audit level, the command exits 1. The exception report marks it as expired and still shows your note. An expiry date that cannot be read is never applied.</p>
+        </details>
+        <details>
+          <summary>How do I fail CI only on high and critical vulnerabilities?</summary>
+          <p>Run <code>better-npm-audit audit --level high</code>. Lower severity findings are still listed but do not fail the build. Add <code>--filter-table</code> to hide them from the table.</p>
+        </details>
+        <details>
+          <summary>Can I skip vulnerabilities in devDependencies?</summary>
+          <p>Yes. The <code>--production</code> flag skips devDependencies. To keep auditing them and see which is which, add the Scope column with <code>--include-columns Module,Severity,Scope</code>.</p>
+        </details>
+        <details>
+          <summary>Does it work with pnpm and Yarn?</summary>
+          <p>It works with npm and pnpm. pnpm is detected from <code>pnpm-lock.yaml</code> when there is no npm lockfile, and was tested with pnpm 10. Yarn is not supported.</p>
+        </details>
+        <details>
+          <summary>Can AI coding agents use it?</summary>
+          <p>Yes. The <code>--json</code> flag prints one JSON document on stdout, and the exit code is 0 for a pass and 1 for a failure. The <a href="llms.txt">llms.txt</a> file on this site summarises how to run it and triage the results.</p>
+        </details>
+        <details>
+          <summary>Which Node.js versions are supported?</summary>
+          <p>Version 4 needs Node.js 18 or later. On Node.js 14.6 to 16, use <code>better-npm-audit@3</code>, which gets security and critical fixes until May 2027.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2>Keep the alerts that matter.</h2>
+        <div class="command">
+          <code><span aria-hidden="true">$ </span>npx better-npm-audit audit</code>
+          <button type="button" data-copy="npx better-npm-audit audit">Copy</button>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/jeemok/better-npm-audit">Star on GitHub</a>
+          <a class="btn" href="https://www.buymeacoffee.com/jeemok">Buy me a coffee</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>better-npm-audit is MIT licensed. npm and pnpm are trademarks of their owners; this project is not affiliated with them.</p>
+      <p>
+        <a href="https://github.com/jeemok/better-npm-audit">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-npm-audit">npm</a>
+        <a href="https://github.com/jeemok/better-npm-audit/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/jeemok/better-npm-audit/issues">Issues</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
