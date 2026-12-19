@@ -93,4 +93,9 @@ describe('Marketing site', () => {
     const file = 'google28062010cdf01c71.html';
     expect(read(`site/${file}`)).to.equal(`google-site-verification: ${file}`);
   });
+
+  // Bing checks this file again later too
+  it('should keep the Bing Webmaster Tools verification file', () => {
+    expect(read('site/BingSiteAuth.xml')).to.include('<user>BADC78A3B89448736EB0944F8C8CF2EE</user>');
+  });
 });
