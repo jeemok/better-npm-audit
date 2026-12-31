@@ -1,6 +1,7 @@
 import { expect } from 'chai';
 import fs from 'fs';
 import path from 'path';
+import vm from 'vm';
 
 const root = path.join(__dirname, '../..');
 const read = (file: string): string => fs.readFileSync(path.join(root, file), 'utf8');
@@ -80,6 +81,45 @@ describe('Marketing site', () => {
   it('should be listed in the sitemap under its canonical URL', () => {
     expect(html).to.include(`<link rel="canonical" href="${SITE_URL}"`);
     expect(read('site/sitemap.xml')).to.include(`<loc>${SITE_URL}</loc>`);
+  });
+
+  it('should only count names that the counter accepts', () => {
+    const names = (html.match(/data-count="[^"]*"/g) || []).map((name) => name.slice(12, -1));
+    expect(Array.from(new Set(names)).sort()).to.deep.equal(['coffee', 'copy-install', 'copy-prompt', 'copy-run', 'github', 'npm']);
+
+    const uncounted = (html.match(/<button[^>]*data-copy[^>]*>/g) || []).filter((button) => !button.includes('data-count='));
+    expect(uncounted).to.deep.equal([]);
+  });
+
+  describe('visit counter', () => {
+    // Runs main.js against a page with one link, and returns what it sent
+    const visit = (hostname: string, browser: Record<string, unknown> = {}): string[] => {
+      const sent: string[] = [];
+      let click = (): void => undefined;
+      const link = { dataset: { count: 'github' }, addEventListener: (_: string, listener: () => void) => (click = listener) };
+      vm.runInNewContext(read('site/main.js'), {
+        document: { querySelectorAll: (selector: string) => (selector === 'a[data-count]' ? [link] : []) },
+        fetch: (_: string, options: { body: string }) => {
+          sent.push(options.body);
+          return Promise.reject(new Error('Counter is down'));
+        },
+        location: { hostname },
+        navigator: browser,
+      });
+      click();
+      return sent;
+    };
+
+    it('should count a visit and a click, and carry on when the counter fails', () => {
+      expect(visit('jeemok.github.io')).to.deep.equal(['audit:open', 'audit:github']);
+    });
+
+    it('should not count other hosts, automated browsers or people who ask not to be tracked', () => {
+      expect(visit('localhost')).to.deep.equal([]);
+      expect(visit('jeemok.github.io', { webdriver: true })).to.deep.equal([]);
+      expect(visit('jeemok.github.io', { doNotTrack: '1' })).to.deep.equal([]);
+      expect(visit('jeemok.github.io', { globalPrivacyControl: true })).to.deep.equal([]);
+    });
   });
 
   it('should deploy `site/` together with the files copied into it', () => {

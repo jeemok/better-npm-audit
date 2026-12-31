@@ -135,7 +135,7 @@
         <a href="#start">Quick start</a>
         <a href="#agents">AI agents</a>
         <a href="#faq">FAQ</a>
-        <a class="nav-cta" href="https://github.com/jeemok/better-npm-audit">GitHub</a>
+        <a class="nav-cta" href="https://github.com/jeemok/better-npm-audit" data-count="github">GitHub</a>
       </nav>
     </div>
   </header>
@@ -149,11 +149,11 @@
           <p class="lede"><code>npm audit</code> fails your build on every known vulnerability, even the ones you have checked and can’t fix yet. <strong>better-npm-audit</strong> lets you accept one with a reason and an expiry date. CI stays quiet until something new shows up, or the exception runs out.</p>
           <div class="command">
             <code><span aria-hidden="true">$ </span>npx better-npm-audit audit</code>
-            <button type="button" data-copy="npx better-npm-audit audit">Copy</button>
+            <button type="button" data-copy="npx better-npm-audit audit" data-count="copy-run">Copy</button>
           </div>
           <div class="actions">
             <a class="btn primary" href="#start">Get started</a>
-            <a class="btn" href="https://www.npmjs.com/package/better-npm-audit">View on npm</a>
+            <a class="btn" href="https://www.npmjs.com/package/better-npm-audit" data-count="npm">View on npm</a>
           </div>
           <p class="meta">npm and pnpm · Node.js 18+ · MIT licensed</p>
         </div>
@@ -343,7 +343,7 @@ GHSA-vh95-rmgr-6w4m  <span class="bad">expired</span>  Waiting for the upstream 
           <li>
             <h3>Install</h3>
             <div class="code">
-              <button type="button" data-copy="npm install --save-dev better-npm-audit">Copy</button>
+              <button type="button" data-copy="npm install --save-dev better-npm-audit" data-count="copy-install">Copy</button>
 <pre tabindex="0">npm install --save-dev better-npm-audit</pre>
             </div>
           </li>
@@ -394,7 +394,7 @@ GHSA-vh95-rmgr-6w4m  <span class="bad">expired</span>  Waiting for the upstream 
             <li><strong><code>--json</code></strong>: one document on stdout; the table and messages go to stderr.</li>
             <li><strong><code>fix</code></strong>: says if <code>npm audit fix</code> can resolve it, or if it needs a breaking upgrade (npm 7+).</li>
           </ul>
-          <p class="links"><a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="https://github.com/jeemok/better-npm-audit#using-it-from-scripts-and-ai-agents">Agent guide</a></p>
+          <p class="links"><a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="https://github.com/jeemok/better-npm-audit#using-it-from-scripts-and-ai-agents" data-count="github">Agent guide</a></p>
         </div>
         <div class="agent-code">
           <div class="code">
@@ -408,7 +408,7 @@ GHSA-vh95-rmgr-6w4m  <span class="bad">expired</span>  Waiting for the upstream 
 }</pre>
           </div>
           <div class="code prompt-box">
-            <button type="button" data-copy="Run `npx better-npm-audit audit --json` and read `passed` and `unhandledIds`. Fix what has &quot;fix&quot;: &quot;Yes&quot; with `npm audit fix`. Do not ignore anything else without asking me. If we accept one, add it to .nsprc with notes and an expiry date.">Copy</button>
+            <button type="button" data-count="copy-prompt" data-copy="Run `npx better-npm-audit audit --json` and read `passed` and `unhandledIds`. Fix what has &quot;fix&quot;: &quot;Yes&quot; with `npm audit fix`. Do not ignore anything else without asking me. If we accept one, add it to .nsprc with notes and an expiry date.">Copy</button>
             <h3>Prompt for your coding agent</h3>
             <p>Run <code>npx better-npm-audit audit --json</code> and read <code>passed</code> and <code>unhandledIds</code>. Fix what has <code>"fix": "Yes"</code> with <code>npm audit fix</code>. Do not ignore anything else without asking me. If we accept one, add it to <code>.nsprc</code> with notes and an expiry date.</p>
           </div>
@@ -459,11 +459,11 @@ GHSA-vh95-rmgr-6w4m  <span class="bad">expired</span>  Waiting for the upstream 
         <h2>Keep the alerts that matter.</h2>
         <div class="command">
           <code><span aria-hidden="true">$ </span>npx better-npm-audit audit</code>
-          <button type="button" data-copy="npx better-npm-audit audit">Copy</button>
+          <button type="button" data-copy="npx better-npm-audit audit" data-count="copy-run">Copy</button>
         </div>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/jeemok/better-npm-audit">Star on GitHub</a>
-          <a class="btn" href="https://www.buymeacoffee.com/jeemok">Buy me a coffee</a>
+          <a class="btn primary" href="https://github.com/jeemok/better-npm-audit" data-count="github">Star on GitHub</a>
+          <a class="btn" href="https://www.buymeacoffee.com/jeemok" data-count="coffee">Buy me a coffee</a>
         </div>
       </div>
     </section>
@@ -472,11 +472,12 @@ GHSA-vh95-rmgr-6w4m  <span class="bad">expired</span>  Waiting for the upstream 
   <footer>
     <div class="wrap foot">
       <p>better-npm-audit is MIT licensed. npm and pnpm are trademarks of their owners; this project is not affiliated with them.</p>
+      <p>This website keeps daily totals of visits, copies and link clicks, without IP addresses or IDs. The command line tool has no tracking.</p>
       <p>
-        <a href="https://github.com/jeemok/better-npm-audit">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-npm-audit">npm</a>
-        <a href="https://github.com/jeemok/better-npm-audit/blob/master/CHANGELOG.md">Changelog</a>
-        <a href="https://github.com/jeemok/better-npm-audit/issues">Issues</a>
+        <a href="https://github.com/jeemok/better-npm-audit" data-count="github">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-npm-audit" data-count="npm">npm</a>
+        <a href="https://github.com/jeemok/better-npm-audit/blob/master/CHANGELOG.md" data-count="github">Changelog</a>
+        <a href="https://github.com/jeemok/better-npm-audit/issues" data-count="github">Issues</a>
       </p>
     </div>
   </footer>

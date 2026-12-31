@@ -1,3 +1,8 @@
+
+## Unreleased
+
+- Website: counts visits, copies and link clicks as daily totals, without IP addresses or IDs. The command line tool has no tracking
+
 ## 4.2.3 (December 19, 2026)
 
 - Security: `semver` 7.8.6 or later is now required, so an install can't use a version affected by GHSA-rfgr-cjwv-66j6
