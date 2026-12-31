@@ -92,13 +92,18 @@ describe('Marketing site', () => {
   });
 
   describe('visit counter', () => {
-    // Runs main.js against a page with one link, and returns what it sent
+    // Runs main.js against a page with one link, and returns the scripts it loaded and the counts it sent
     const visit = (hostname: string, browser: Record<string, unknown> = {}): string[] => {
       const sent: string[] = [];
+      const body = { append: (script: { src: string }) => sent.push(script.src) };
       let click = (): void => undefined;
       const link = { dataset: { count: 'github' }, addEventListener: (_: string, listener: () => void) => (click = listener) };
       vm.runInNewContext(read('site/main.js'), {
-        document: { querySelectorAll: (selector: string) => (selector === 'a[data-count]' ? [link] : []) },
+        document: {
+          body,
+          createElement: () => ({ dataset: {} }),
+          querySelectorAll: (selector: string) => (selector === 'a[data-count]' ? [link] : []),
+        },
         fetch: (_: string, options: { body: string }) => {
           sent.push(options.body);
           return Promise.reject(new Error('Counter is down'));
@@ -111,7 +116,11 @@ describe('Marketing site', () => {
     };
 
     it('should count a visit and a click, and carry on when the counter fails', () => {
-      expect(visit('jeemok.github.io')).to.deep.equal(['audit:open', 'audit:github']);
+      expect(visit('jeemok.github.io')).to.deep.equal([
+        'https://static.cloudflareinsights.com/beacon.min.js',
+        'audit:open',
+        'audit:github',
+      ]);
     });
 
     it('should not count other hosts, automated browsers or people who ask not to be tracked', () => {
