@@ -1,7 +1,7 @@
 
 ## Unreleased
 
-- Website: counts visits, copies and link clicks as daily totals, without IP addresses or IDs. The command line tool has no tracking
+- Website: counts visits, copies and link clicks as daily totals, without IP addresses or IDs, and uses Cloudflare Web Analytics. The command line tool has no tracking
 
 ## 4.2.3 (December 19, 2026)
 

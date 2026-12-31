@@ -1,15 +1,28 @@
 // Small progressive enhancements: the page is fully readable without this file.
 (() => {
-  // Adds one to a daily total on the site's own counter. Sends only the name, never an ID, and is off for
-  // automated browsers, for anyone who asks not to be tracked, and for copies of the site hosted elsewhere.
+  // Counting is off for automated browsers, for anyone who asks not to be tracked, and for copies of the
+  // site hosted elsewhere.
+  const { webdriver, doNotTrack, globalPrivacyControl } = navigator;
+  const mayCount = location.hostname === 'jeemok.github.io' && !webdriver && doNotTrack !== '1' && !globalPrivacyControl;
+
+  // Adds one to a daily total on the site's own counter. Sends only the name, never an ID.
   const count = (name) => {
-    const { webdriver, doNotTrack, globalPrivacyControl } = navigator;
-    if (location.hostname !== 'jeemok.github.io' || webdriver || doNotTrack === '1' || globalPrivacyControl) {
+    if (!mayCount) {
       return;
     }
     const options = { method: 'POST', body: `audit:${name}`, keepalive: true };
     fetch('https://rainscope-helper.jee-ict.workers.dev/count', options).catch(() => undefined);
   };
+
+  // Cloudflare Web Analytics. Its script has no do-not-track check of its own, so it is loaded here and not
+  // from the HTML. The token is public.
+  if (mayCount) {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.dataset.cfBeacon = JSON.stringify({ token: '2d1d4eeef9cf4a27ae331b83facefd0d', spa: false });
+    document.body.append(script);
+  }
 
   count('open');
   document.querySelectorAll('a[data-count]').forEach((link) => {
