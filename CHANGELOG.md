@@ -2,6 +2,7 @@
 ## Unreleased
 
 - Website: counts visits, copies and link clicks as daily totals, without IP addresses or IDs, and uses Cloudflare Web Analytics. The command line tool has no tracking
+- Security: updated the development dependency `minimatch` to clear GHSA-p9q2-3w37-w9wr, GHSA-69rp-mmxg-f33g and GHSA-x3pc-7mcg-p4r2. The published package and its dependencies are unchanged
 
 ## 4.2.3 (December 19, 2026)
 
