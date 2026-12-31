@@ -1,5 +1,21 @@
 // Small progressive enhancements: the page is fully readable without this file.
 (() => {
+  // Adds one to a daily total on the site's own counter. Sends only the name, never an ID, and is off for
+  // automated browsers, for anyone who asks not to be tracked, and for copies of the site hosted elsewhere.
+  const count = (name) => {
+    const { webdriver, doNotTrack, globalPrivacyControl } = navigator;
+    if (location.hostname !== 'jeemok.github.io' || webdriver || doNotTrack === '1' || globalPrivacyControl) {
+      return;
+    }
+    const options = { method: 'POST', body: `audit:${name}`, keepalive: true };
+    fetch('https://rainscope-helper.jee-ict.workers.dev/count', options).catch(() => undefined);
+  };
+
+  count('open');
+  document.querySelectorAll('a[data-count]').forEach((link) => {
+    link.addEventListener('click', () => count(link.dataset.count));
+  });
+
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 
   const select = (tab) => {
@@ -32,6 +48,7 @@
       try {
         await navigator.clipboard.writeText(button.dataset.copy);
         button.textContent = 'Copied';
+        count(button.dataset.count);
       } catch {
         button.textContent = 'Press Ctrl+C';
       }

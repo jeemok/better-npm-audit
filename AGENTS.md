@@ -19,7 +19,7 @@ Run lint, tests and build before pushing. CI runs them on Node 18, 20, 22 and 24
 - `index.ts`: CLI options (commander) and running the audit command.
 - `src/handlers/handleInput.ts`: options to audit command and exceptions. `handleFinish.ts`: result, table or `--json`, exit code.
 - `src/utils/vulnerability.ts`: parses npm v6 (`advisories`) and v7+ (`vulnerabilities`) audit JSON; exceptions, wildcards, versions, `Scope`. pnpm output uses the v6 path.
-- `site/`: the website (plain HTML, CSS and JS, no build step). `.github/workflows/pages.yml` publishes it from `master`; `test/site/` checks its links, FAQ data and flags.
+- `site/`: the website (plain HTML, CSS and JS, no build step). `.github/workflows/pages.yml` publishes it from `master`; `test/site/` checks its links, FAQ data and flags. It counts visits through the helper in the `rainscope-kl` repo, which only accepts names on its own list (`helper/counts.ts`), so add new `data-count` names there first. The CLI itself must never track anything.
 - Fixtures for each audit format are in `test/__mocks__/`. Add a test with every change.
 
 ## Gotchas
