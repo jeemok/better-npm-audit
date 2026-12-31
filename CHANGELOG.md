@@ -2,7 +2,7 @@
 ## Unreleased
 
 - Website: counts visits, copies and link clicks as daily totals, without IP addresses or IDs, and uses Cloudflare Web Analytics. The command line tool has no tracking
-- Security: updated the development dependencies `minimatch` (GHSA-p9q2-3w37-w9wr, GHSA-69rp-mmxg-f33g, GHSA-x3pc-7mcg-p4r2) and `js-yaml` (GHSA-2xrw-5p2q-h55j). The published package and its dependencies are unchanged
+- Security: updated the development dependencies `minimatch` (GHSA-p9q2-3w37-w9wr, GHSA-69rp-mmxg-f33g, GHSA-x3pc-7mcg-p4r2), `js-yaml` (GHSA-2xrw-5p2q-h55j) and `glob` (GHSA-ph72-6qx5-m2gq, GHSA-w4g8-mp59-hhc3). The published package and its dependencies are unchanged
 
 ## 4.2.3 (December 19, 2026)
 
